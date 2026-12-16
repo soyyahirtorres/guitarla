@@ -1,6 +1,6 @@
 import { useState } from "react"
 import Header from "./components/Header"
-import { Guitar } from "./components/Guitar"
+import Guitar from "./components/Guitar"
 //Importar DB
 import { db } from "./data/db"
 
@@ -22,7 +22,19 @@ function App() {
     setAuth(true);
   }, 3000);*/
 
-  const [data, /*setData*/] = useState(db)
+  const [data, setData] = useState(db)
+  const [cart, setCart] = useState([])
+
+  function addToCart(item) {
+
+    const itemExists = cart.findIndex(
+      (guitar) => guitar.id === item.id
+    )
+    if (itemExists >= 0)
+
+
+      setCart(prevCart => [...prevCart, item])
+  }
 
   return (
     <>
@@ -35,11 +47,15 @@ function App() {
 
         <div className="row mt-5">
           {
-            data.map(() => {
+            data.map((guitar) => {
 
               return (
                 <Guitar
-
+                  key={guitar.id}
+                  guitar={guitar}
+                  cart={cart}
+                  setCart={setCart}
+                  addToCart={addToCart}
                 />
               )
             })
